@@ -1,0 +1,58 @@
+{
+    "seed": 1337,
+    "gpu_device": "0",
+    "multimodal": true,
+    "contextual": true,
+    "text_max_len": 50,
+    
+    "preprocessing": {
+        "text_feature_dim": 300,
+        "audio_feature_dim": 128,
+        "visual_feature_dim": 2048,
+        "embedder_type": "fasttext",
+        "normalize": true
+    },
+    
+    "model": {
+        "rnn_units": 300,
+        "dense_units": 100,
+        "dropout_rates": [0.7, 0.5, 0.5],
+        "num_split": 8
+    },
+    
+    "training": {
+        "batch_size": 32,
+        "epochs": 100,
+        "learning_rate": 0.001,
+        "optimizer": "adam",
+        "early_stopping_patience": 10,
+        "val_size": 0.2
+    },
+    
+    "task_weights": {
+        "sarcasm": 1.0,
+        "sentiment_implicit": 0.5,
+        "sentiment_explicit": 0.5,
+        "emotion_implicit": 0.3,
+        "emotion_explicit": 0.3
+    },
+    
+    "datasets": {
+        "mustard": {
+            "dataset_name": "mustard",
+            "path": "data/datasets/mustard",
+            "split": "train",
+            "include_se": true
+        },
+        "sarc_tedx": {
+            "dataset_name": "sarc_tedx",
+            "path": "data/datasets/sarc_tedx",
+            "split": "train"
+        },
+        "sarc_gif": {
+            "dataset_name": "sarc_gif",
+            "path": "data/datasets/sarc_gif",
+            "split": "train"
+        }
+    }
+}
